@@ -183,6 +183,9 @@ public class RenovationApp {
         reject(()->s.addCustomer("X","bad"),"reject invalid email");
         reject(()->s.addProject(99,"Unknown"),"reject missing customer");
         reject(()->s.addInvoice(1,List.of()),"reject empty invoice");
+reject(() -> s.addInvoice(99, List.of(
+    new Line("Demo service", "SERVICE", 1, new BigDecimal("25.00"))
+)), "reject missing project");
         reject(()->new Line("Part","MATERIAL",0,BigDecimal.ONE),"reject quantity");
         reject(()->new Line("Part","MATERIAL",1,new BigDecimal("-1.00")),"reject negative price");
         reject(()->s.updateStatus(1,"BAD"),"reject invalid status");
