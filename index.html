@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldwork | Renovation Project Tracker</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">F</span><span>fieldwork</span></div>
+  <span class="header-meta">Renovation project tracker</span>
+</header>
+<main>
+  <section class="intro">
+    <div><h1>Projects</h1><p>Track project status, deadlines, and budgets in one place.</p></div>
+    <button id="new" class="primary">+ New project</button>
+  </section>
+  <section class="summary" aria-label="Project summary">
+    <article><span>Active projects</span><strong id="active">0</strong><small>Currently in progress</small></article>
+    <article><span>Upcoming projects</span><strong id="planned">0</strong><small>Ready to start</small></article>
+    <article><span>Completed</span><strong id="completed">0</strong><small>Finished projects</small></article>
+    <article class="budget"><span>Total budget</span><strong id="budget">$0</strong><small>Across all projects</small></article>
+  </section>
+  <section class="workspace" aria-labelledby="project-heading">
+    <div class="workspace-header"><h2 id="project-heading">All projects</h2><span id="count" aria-live="polite"></span></div>
+    <div class="toolbar">
+      <label class="search-label"><span>Search projects</span><input type="search" id="search" placeholder="Search by project or client"></label>
+      <label><span>Status</span><select id="filter"><option value="">All statuses</option><option value="Planned">Planned</option><option value="Active">Active</option><option value="Completed">Completed</option></select></label>
+    </div>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Project / client</th><th scope="col">Status</th><th scope="col">Due date</th><th scope="col">Budget</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p id="empty" hidden>No projects match your search.</p>
+    <p id="notice" role="status"></p>
+  </section>
+  <footer>Demo workspace · Fictional records · Saved locally on this device</footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="project-form">
+    <div class="form-header"><h2 id="editor-title">New project</h2><button type="button" id="cancel" class="icon-button" aria-label="Close dialog">×</button></div>
+    <label>Project name<input id="name" name="name" required maxlength="80" placeholder="e.g. Kitchen refresh"></label>
+    <label>Client name<input id="client" name="client" required maxlength="80" placeholder="e.g. Morgan Example"></label>
+    <div class="form-grid">
+      <label>Status<select name="status" id="status"><option>Planned</option><option>Active</option><option>Completed</option></select></label>
+      <label>Due date<input name="due" id="due" type="date" required></label>
+    </div>
+    <label>Budget ($)<input name="budget" id="amount" type="number" min="0" max="10000000" step="0.01" required></label>
+    <p id="form-error" role="alert"></p>
+    <div class="form-footer"><button type="button" id="cancel-bottom" class="secondary">Cancel</button><button type="submit" class="primary">Save project</button></div>
+  </form>
+</dialog>
+</body></html>

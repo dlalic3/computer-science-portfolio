@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {seed,validateProject,filterProjects,summarize,loadProjects,upsertProject} from "./model.mjs";
+const input={name:"Test",client:"Example",status:"Active",due:"2027-02-28",budget:"10.25"};
+assert.equal(validateProject(input).budgetCents,1025);
+assert.throws(()=>validateProject({...input,due:"2027-02-30"}));
+assert.throws(()=>validateProject({...input,name:" "}));
+assert.throws(()=>validateProject({...input,budget:"-8"}));
+assert.throws(()=>validateProject({...input,budget:"1.005"}));
+assert.equal(filterProjects(seed,"jordan","Active").length,1);
+assert.equal(filterProjects(seed,"missing").length,0);
+assert.deepEqual(summarize(seed),{Active:2,Planned:2,Completed:1,budgetCents:1060000});
+const added=upsertProject(seed,input);
+assert.equal(added.length,6);
+assert.equal(upsertProject(added,{...input,status:"Completed"},added[5].id)[5].status,"Completed");
+assert.equal(loadProjects({getItem:()=>JSON.stringify(added)}).length,6);
+assert.equal(loadProjects({getItem:()=>"{bad"}).length,5);
+console.log("PASS 12 validation, filtering, reporting, editing and storage assertions");

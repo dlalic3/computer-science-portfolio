@@ -1,0 +1,20 @@
+# Local secrets, database data and build artifacts
+.env
+.env.*
+*.jar
+*.class
+*.exe
+*.o
+library-manager
+library-data.txt
+*.tmp
+*.log
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+report.csv
+backup.sql
+.DS_Store
+.idea/
+.vscode/

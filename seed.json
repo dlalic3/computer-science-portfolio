@@ -1,0 +1,6 @@
+[
+ {"sku":"H-100","name":"Cabinet handles","category":"hardware","stock":28,"reorderPoint":10,"priceCents":650,"supplier":{"name":"Demo Hardware","region":"Midwest"},"tags":["kitchen","metal"]},
+ {"sku":"P-200","name":"Interior paint","category":"paint","stock":4,"reorderPoint":8,"priceCents":4200,"supplier":{"name":"Demo Paint","region":"Midwest"},"tags":["wall","interior"]},
+ {"sku":"F-300","name":"Fixture set","category":"hardware","stock":2,"reorderPoint":5,"priceCents":16000,"supplier":{"name":"Demo Hardware","region":"Midwest"},"tags":["bathroom"]},
+ {"sku":"T-400","name":"Drop cloth","category":"tools","stock":15,"reorderPoint":5,"priceCents":1800,"supplier":{"name":"Demo Tools","region":"West"},"tags":["paint","reusable"]}
+]
